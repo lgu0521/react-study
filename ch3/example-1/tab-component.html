@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      .active {
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      const Tabs = (rootElement, items) => {
+        const renderItems = items;
+        let activeTab = renderItems[0].label;
+        let ul = document.createElement("ul");
+        let wrapper = document.createElement("div");
+
+        renderItems.forEach((element) => {
+          const li = document.createElement("li");
+          const button = document.createElement("button");
+
+          button.textContent = element.label;
+          button.id = element.label;
+
+          button.addEventListener("click", () => {
+            activeTab = element.label;
+            render();
+          });
+
+          li.appendChild(button);
+          ul.appendChild(li);
+        });
+
+        const render = () => {
+          wrapper.innerHTML = "";
+          const current = items.find((el) => el.label === activeTab);
+          const div = document.createElement("div");
+          div.textContent = current.content;
+          wrapper.appendChild(div);
+
+          ul.querySelectorAll("button").forEach((btn) => {
+            if (btn.id === activeTab) {
+              btn.classList.add("active");
+            } else {
+              btn.classList.remove("active");
+            }
+          });
+        };
+
+        rootElement.appendChild(ul);
+        rootElement.appendChild(wrapper);
+
+        render();
+      };
+
+      const app = document.getElementById("app");
+      Tabs(app, [
+        { label: "Home", content: "홈 화면입니다." },
+        { label: "Profile", content: "프로필 화면입니다." },
+        { label: "Settings", content: "설정 화면입니다." },
+      ]);
+    </script>
+  </body>
+</html>

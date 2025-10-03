@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <div id="app"></div>
+    <script>
+      const TodoList = (rootElement) => {
+        let wrapper = document.createElement("div");
+        let todoList = [];
+
+        const Input = document.createElement("input");
+        const SubmitBtn = document.createElement("button");
+
+        SubmitBtn.type = "submit";
+        SubmitBtn.textContent = "추가";
+
+        SubmitBtn.addEventListener("click", (event) => {
+          todoList.push(Input.value);
+          render();
+        });
+
+        const render = () => {
+          wrapper.innerHTML = "";
+          const ul = document.createElement("ul");
+
+          todoList.forEach((el, index) => {
+            const li = document.createElement("li");
+            const span = document.createElement("span");
+            const button = document.createElement("button");
+            button.id = index;
+
+            button.addEventListener("click", () => {
+              todoList.splice(index, 1);
+              render();
+            });
+
+            span.textContent = el;
+            li.appendChild(span);
+            li.appendChild(button);
+            ul.appendChild(li);
+          });
+
+          wrapper.appendChild(ul);
+
+        };
+
+        rootElement.appendChild(Input);
+        rootElement.appendChild(SubmitBtn);
+        rootElement.appendChild(wrapper)
+      };
+
+      const app = document.getElementById("app");
+      TodoList(app);
+    </script>
+  </body>
+</html>

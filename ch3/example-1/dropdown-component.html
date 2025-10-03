@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <div id="app"></div>
+    <script>
+      const Dropdown = (rootElement, items) => {
+        let curentValue = items[0].value;
+
+        
+        let isShowList = false;
+        let mainDiv = document.createElement("div");
+        let downBtn = document.createElement("button");
+        mainDiv.id = items[0].value;
+        mainDiv.textContent = items[0].label;
+        mainDiv.appendChild(downBtn);
+        downBtn.textContent = "V";
+
+        let wrapper = document.createElement("div");
+        wrapper.id= 'wrapper'
+        wrapper.style.display = "none";
+
+        downBtn.addEventListener("click", () => {
+          if (isShowList) {
+            isShowList = false;
+            wrapper.style.display = "none";
+            downBtn.textContent = "V";
+          } else {
+            isShowList = true;
+            wrapper.style.display = "block";
+            downBtn.textContent = "^";
+          }
+        });
+
+        const render = () => {
+          wrapper.innerHTML = "";
+          items.forEach((element) => {
+            if (element.value !== curentValue) {
+              const option = document.createElement("div");
+              option.id = element.value;
+              option.textContent = element.label;
+
+              option.addEventListener("click", () => {
+                mainDiv.id = element.value;
+                 mainDiv.textContent = element.label;
+                curentValue = element.value;
+                render();
+              });
+              wrapper.appendChild(option);
+            }
+          });
+          rootElement.appendChild(wrapper);
+        };
+
+        console.log(mainDiv);
+        rootElement.appendChild(mainDiv);
+
+        render();
+      };
+      const app = document.getElementById("app");
+      Dropdown(app, [
+        { label: "Red", value: "red" },
+        { label: "Green", value: "green" },
+        { label: "Blue", value: "blue" },
+      ]);
+    </script>
+  </body>
+</html>
